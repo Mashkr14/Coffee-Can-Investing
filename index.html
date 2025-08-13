@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aapki Bachat, Aapki Dukaan: A Simple Guide to Investing</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Indian Homemaker's Savings -->
+    <!-- Application Structure Plan: The SPA is structured as a story, using the analogy of running a 'kirana' shop to explain investing to an Indian housewife. The navigation is simple: "Two Shops," "Good Stock," "The Proof," "The Dangers," and "Your Plan." This thematic flow transforms complex financial topics into a relatable narrative about business. It starts by comparing two business methods (Intraday vs. Investing), explains how to choose good products (stocks), shows the results (proof), warns about common problems (dangers like fees and mistakes), and ends with a simple, actionable plan. This is more intuitive than a technical financial report. -->
+    <!-- Visualization & Content Choices: 
+        - Report Info: Intraday vs. Long-Term Investing -> Goal: Compare -> Viz: A "Stress Meter" and "Loss Meter" animation and a story-based explanation. -> Justification: This avoids complex charts and instead uses relatable emotional indicators (stress, loss) to show the downside of intraday trading vs the upside of patient investing.
+        - Report Info: Coffee Can vs. Market Performance -> Goal: Compare -> Viz: Interactive Line Chart (Chart.js). -> Justification: Visually compares the "Patient Shop" (Coffee Can) with the "Hasty Shop" (Intraday) and "Gullak" (Savings) to prove which method builds more wealth.
+        - Report Info: Impact of High Fees -> Goal: Warn -> Viz: Interactive "Commission Bug" graphic + Doughnut Chart. -> Interaction: A slider makes a 'bug' grow, showing how much profit ('mithai') it eats. -> Justification: Gamifies the concept of fees, making it a memorable and easy-to-understand warning.
+        - Report Info: Quality Filter -> Goal: Organize/Inform -> Viz: A simple two-step "Good Maal Recipe" with emojis. -> Justification: Replaces financial jargon with a simple checklist for picking good "products" (stocks) for one's "shop" (portfolio).
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Hind', sans-serif;
+            background-color: #FFF8F0; /* Warm off-white */
+            color: #4A2E2C; /* Deep brown */
+        }
+        .text-brand-maroon { color: #800000; }
+        .bg-brand-maroon { background-color: #800000; }
+        .text-brand-mustard { color: #D4A017; }
+        .bg-brand-mustard { background-color: #D4A017; }
+        .border-brand-maroon { border-color: #800000; }
+        .nav-link {
+            transition: all 0.3s ease;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 700;
+        }
+        .nav-link.active, .nav-link:hover {
+            color: white;
+            background-color: #800000;
+            transform: translateY(-2px);
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .calculator-btn.active {
+            background-color: #800000;
+            color: white;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header id="header" class="bg-white/90 backdrop-blur-lg sticky top-0 z-50 shadow-md">
+        <nav class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <h1 class="text-xl md:text-3xl font-bold text-brand-maroon">आपकी बचत, आपकी दुकान 💰</h1>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-6">
+
+        <section id="intro" class="text-center py-16 md:py-20">
+            <h2 class="text-4xl md:text-6xl font-bold text-brand-maroon mb-4">Namaste! Let's Talk About Your Savings.</h2>
+            <p class="text-lg md:text-xl max-w-3xl mx-auto text-gray-700 mb-10">Think of your savings (आपकी बचत) like your very own shop. You are the owner. How you run this shop will decide if it grows into a big store or struggles to make a profit. Today, we will learn the best way to run your "Savings Shop"!</p>
+            <div class="flex justify-center">
+                <img src="https://placehold.co/600x300/FFF8F0/4A2E2C?text=Aapki+Dukaan {Coffee Can Investing}" alt="Illustration of a small, neat shop" class="rounded-2xl shadow-lg">
+            </div>
+        </section>
+
+        <section id="two-shops" class="py-16 md:py-20">
+            <h2 class="text-4xl md:text-5xl font-bold text-brand-maroon mb-12 text-center">There are Two Ways to Run Your Shop...</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-red-50 p-8 rounded-2xl shadow-lg border-2 border-red-200">
+                    <h3 class="text-3xl font-bold text-red-700 mb-4">Shop #1: The Hasty Shop (Jaldbaazi ki Dukaan)</h3>
+                    <p class="text-lg text-gray-700 mb-4">This is like **Intraday Trading** or **Option Trading**. The owner buys vegetables in the morning and MUST sell everything by evening, even if it means selling at a loss. It is very stressful and risky.</p>
+                    <ul class="list-disc list-inside space-y-2 text-lg text-gray-700">
+                        <li>Lots of tension (बहुत टेंशन).</li>
+                        <li>High risk of loss (नुकसान का खतरा).</li>
+                        <li>You have to watch the shop all day.</li>
+                        <li>It's like gambling, not business.</li>
+                    </ul>
+                    <div class="mt-6">
+                        <p class="font-bold text-center">Stress Meter:</p>
+                        <div class="w-full bg-gray-200 rounded-full h-8 mt-2">
+                            <div id="stress-bar" class="bg-red-500 h-8 rounded-full text-center text-white font-bold leading-8" style="width: 10%; transition: width 2s ease-in-out;">Tense!</div>
+                        </div>
+                    </div>
+                    <div class="mt-8 pt-6 border-t-2 border-dashed border-red-200">
+                        <p class="font-bold text-center mb-2">Chance of Loss (Nuksaan ka Khatra):</p>
+                        <div class="w-full bg-gray-200 rounded-full h-8">
+                            <div id="loss-bar-intraday" class="bg-red-500 h-8 rounded-full text-center text-white font-bold leading-8" style="width: 10%; transition: width 2s ease-in-out;">95% Loss Chance 😥</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-green-50 p-8 rounded-2xl shadow-lg border-2 border-green-200">
+                    <h3 class="text-3xl font-bold text-green-700 mb-4">Shop #2: The Patient Shop (Sabar ki Dukaan)</h3>
+                    <p class="text-lg text-gray-700 mb-4">This is like **Investing**. The owner carefully chooses only the best, high-quality items (like Tata Salt, Amul Butter) that people will always want. She is in no hurry to sell.</p>
+                     <ul class="list-disc list-inside space-y-2 text-lg text-gray-700">
+                        <li>Peace of mind (मन की शांति).</li>
+                        <li>Wealth grows slowly and steadily.</li>
+                        <li>You don't need to watch it all day.</li>
+                        <li>This is proper business, for long-term profit (मुनाफा).</li>
+                    </ul>
+                    <div class="mt-6 text-center">
+                        <p class="font-bold">This is the **Coffee Can Investing** method. Simple and powerful.</p>
+                    </div>
+                    <div class="mt-8 pt-6 border-t-2 border-dashed border-green-200">
+                        <p class="font-bold text-center mb-2">Chance of Success (Munafa ka Chance):</p>
+                        <div class="w-full bg-gray-200 rounded-full h-8">
+                            <div id="success-bar-coffee" class="bg-green-500 h-8 rounded-full text-center text-white font-bold leading-8" style="width: 10%; transition: width 2s ease-in-out;">95% Success Chance 😊</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="good-stock" class="py-16 md:py-20 bg-yellow-50 rounded-3xl">
+            <h2 class="text-4xl md:text-5xl font-bold text-brand-maroon mb-12 text-center">How to Choose Good Items (Achha Maal) for Your Shop</h2>
+            <p class="text-lg md:text-xl max-w-3xl mx-auto text-gray-700 mb-10 text-center">A good shopkeeper knows that keeping only the best products is the key to success. In investing, these "products" are called **stocks**, which are small parts of big companies. Here is the recipe for finding the best stocks!</p>
+
+            <div class="bg-white p-8 md:p-12 rounded-2xl shadow-lg max-w-4xl mx-auto">
+                <h3 class="text-3xl font-bold text-brand-maroon mb-6 text-center">The "Super Stock" Recipe!{GOLDEN RULE}</h3>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="flex items-start gap-4 p-4 bg-gray-50 rounded-lg">
+                        <div class="text-5xl">📈</div>
+                        <div>
+                            <h4 class="text-2xl font-bold">Rule 1:{ROE>10%} Sales must always go up.</h4>
+                            <p class="text-md text-gray-600 mt-1">Choose companies whose products sell more and more every year. This shows people love their products! (This is related to **Revenue Growth**).</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4 p-4 bg-gray-50 rounded-lg">
+                        <div class="text-5xl">💰</div>
+                        <div>
+                            <h4 class="text-2xl font-bold">Rule 2: {ROCE>15%} Must be good at making profit (munafa).</h4>
+                            <p class="text-md text-gray-600 mt-1">Choose companies that are smart with money and make good profits from their sales. (This is related to **ROCE** - Return on Capital Employed).</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-8 text-center bg-green-100 p-4 rounded-lg">
+                    <p class="text-lg font-bold text-green-800">Just like you would only stock the best brands in your kirana shop, you should only invest in the best companies!</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="proof" class="py-16 md:py-24">
+            <h2 class="text-4xl md:text-5xl font-bold text-brand-maroon mb-12 text-center">Let's See the Proof (Saboot)</h2>
+            <p class="text-lg md:text-xl max-w-3xl mx-auto text-gray-700 mb-10 text-center">Let's compare how the two shops perform over 10 years. We will also add a Gullak (piggy bank) to see how simple saving compares.</p>
+            
+            <div class="bg-white p-6 md:p-8 rounded-2xl shadow-lg">
+                <h3 class="text-3xl font-bold text-brand-maroon mb-4 text-center">The Three Savings Methods</h3>
+                <div class="chart-container"><canvas id="growthChart"></canvas></div>
+            </div>
+        </section>
+
+        <section id="calculator" class="py-16 md:py-24 bg-green-50 rounded-3xl">
+            <h2 class="text-4xl md:text-5xl font-bold text-brand-maroon mb-12 text-center">Apne Paise ko Badhte Hue Dekhein!</h2>
+            <p class="text-lg md:text-xl max-w-3xl mx-auto text-gray-700 mb-10 text-center">This is the magic of **compounding** (profit on profit). Use this simple calculator to see how your money can grow over time.</p>
+            <div class="bg-white p-8 md:p-12 rounded-2xl shadow-lg max-w-4xl mx-auto">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <div class="mb-6">
+                            <label for="monthlyInvestment" class="font-bold text-lg">Monthly Savings (Aapki Mahine ki Bachat): <span id="monthlyInvestmentValue" class="text-brand-maroon font-bold">₹5,000</span></label>
+                            <input type="range" id="monthlyInvestment" min="500" max="20000" step="500" value="5000" class="w-full mt-2">
+                        </div>
+                        <div class="mb-6">
+                            <label for="investmentPeriod" class="font-bold text-lg">For How Many Years (Kitne Saal ke Liye): <span id="investmentPeriodValue" class="text-brand-maroon font-bold">15 Years</span></label>
+                            <input type="range" id="investmentPeriod" min="5" max="30" step="1" value="15" class="w-full mt-2">
+                        </div>
+                        <div class="mb-6">
+                            <p class="font-bold text-lg mb-2">Expected Yearly Growth (Saal ka Munafa):</p>
+                            <div class="flex space-x-2">
+                                <button class="calculator-btn active flex-1 p-2 border-2 border-brand-maroon rounded-lg" data-rate="15">Patient Shop (15%)</button>
+                                <button class="calculator-btn flex-1 p-2 border-2 border-gray-300 rounded-lg" data-rate="7">Bank FD (7%)</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center bg-gray-50 p-6 rounded-lg">
+                        <p class="text-lg text-gray-600">After <span id="resultYears">15</span> years, your money could become:</p>
+                        <p id="finalAmount" class="text-4xl md:text-5xl font-bold text-brand-maroon my-4">₹0</p>
+                        <div class="chart-container h-40"><canvas id="calculatorChart"></canvas></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="dangers" class="py-16 md:py-24">
+            <h2 class="text-4xl md:text-5xl font-bold text-brand-maroon mb-12 text-center">Dangers for Your Shop (Dukaan ke Dushman)</h2>
+            <p class="text-lg md:text-xl max-w-3xl mx-auto text-gray-700 mb-10 text-center">A smart shopkeeper also knows about the dangers. Here are the things that can eat your profits.</p>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-6 md:p-8 rounded-2xl shadow-lg">
+                    <h3 class="text-3xl font-bold text-brand-maroon mb-4">The Commission Bug 🐞</h3>
+                    <p class="text-gray-700 mb-4">Brokers and agents charge money (called **commission** or **fees**) to help you. If the fees are too high, this bug eats away your hard-earned profit! See for yourself.</p>
+                    <div class="grid grid-cols-2 items-center">
+                        <div class="chart-container h-40"><canvas id="feeChart"></canvas></div>
+                        <div class="flex justify-center items-center">
+                             <div id="feeBug" class="text-6xl transition-transform duration-300">🐞</div>
+                        </div>
+                    </div>
+                    <label for="feeSlider" class="block font-bold mt-4">Make the Commission Bug bigger!</label>
+                    <input id="feeSlider" type="range" min="0.5" max="3.0" value="1.0" step="0.1" class="w-full mt-2">
+                </div>
+                <div class="bg-white p-6 md:p-8 rounded-2xl shadow-lg">
+                    <h3 class="text-3xl font-bold text-brand-maroon mb-4">Common Mistakes (Aam Galtiyan)</h3>
+                    <p class="text-gray-700 mb-4">Sometimes, we are our own biggest enemy! Here's what NOT to do.</p>
+                    <div class="space-y-4">
+                        <div class="bg-red-50 p-4 rounded-lg">
+                            <h4 class="font-bold text-red-800 text-lg">Mistake 1: Keeping too much stock.</h4>
+                            <p class="text-sm text-red-700">If you have 500 different items in your shop, you can't watch them all. It's better to have 15-20 excellent items that you know are good. Don't over-diversify!</p>
+                        </div>
+                        <div class="bg-red-50 p-4 rounded-lg">
+                             <h4 class="font-bold text-red-800 text-lg">Mistake 2: Panicking during bad weather.</h4>
+                             <p class="text-sm text-red-700">Sometimes the market will go down. It's like a rainy day when few customers come. Don't panic and sell your good stock cheap! Be patient.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="plan" class="py-16 md:py-24">
+            <h2 class="text-4xl md:text-5xl font-bold text-brand-maroon mb-4 text-center">Your Simple Game Plan!</h2>
+            <p class="text-lg md:text-xl max-w-3xl mx-auto text-gray-700 mb-10 text-center">You don't need to be an expert. You just need a simple plan. Here is your 4-step plan to run your "Savings Shop" successfully.</p>
+            <div class="bg-white p-8 md:p-12 rounded-2xl shadow-lg">
+                <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                    <div class="p-4">
+                        <div class="mx-auto bg-blue-100 w-24 h-24 rounded-full flex items-center justify-center text-5xl mb-4 transform hover:scale-110 transition-transform">🎯</div>
+                        <h3 class="font-bold text-xl mb-2">1. Know Your Goal</h3>
+                        <p class="text-gray-600">Why are you saving? For children's education? A new home? Keep your goal in mind.</p>
+                    </div>
+                     <div class="p-4">
+                        <div class="mx-auto bg-yellow-100 w-24 h-24 rounded-full flex items-center justify-center text-5xl mb-4 transform hover:scale-110 transition-transform">🛍️</div>
+                        <h3 class="font-bold text-xl mb-2">2. Stock Only the Best</h3>
+                        <p class="text-gray-600">Ask a trusted person to help you find 15-20 "Super Stocks" using the recipe.</p>
+                    </div>
+                     <div class="p-4">
+                        <div class="mx-auto bg-green-100 w-24 h-24 rounded-full flex items-center justify-center text-5xl mb-4 transform hover:scale-110 transition-transform">💸</div>
+                        <h3 class="font-bold text-xl mb-2">3. Invest a Little, Regularly</h3>
+                        <p class="text-gray-600">Just like a 'committee' or 'kitty', invest a small fixed amount every month (this is called **SIP**).</p>
+                    </div>
+                     <div class="p-4">
+                        <div class="mx-auto bg-purple-100 w-24 h-24 rounded-full flex items-center justify-center text-5xl mb-4 transform hover:scale-110 transition-transform">🧘‍♀️</div>
+                        <h3 class="font-bold text-xl mb-2">4. Be Patient (Sabr Rakho!)</h3>
+                        <p class="text-gray-600">This is the most important step! Forget about it for many years and let your money grow peacefully.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-brand-maroon text-white mt-16">
+        <div class="container mx-auto px-6 py-8 text-center">
+            <p class="font-bold text-2xl">You can be a successful investor. Start your journey today!</p>
+            <p class="text-sm mt-2">This is for learning only. Please consult a financial advisor before investing.</p>
+        </div>
+    </footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const stressBar = document.getElementById('stress-bar');
+    const lossBar = document.getElementById('loss-bar-intraday');
+    const successBar = document.getElementById('success-bar-coffee');
+
+    setTimeout(() => {
+        if (stressBar) {
+            stressBar.style.width = '90%';
+        }
+        if (lossBar) {
+            lossBar.style.width = '95%';
+        }
+        if (successBar) {
+            successBar.style.width = '95%';
+        }
+    }, 500);
+    
+    const defaultFont = { family: "'Hind', sans-serif", weight: '600' };
+    Chart.defaults.font.family = defaultFont.family;
+    Chart.defaults.font.weight = defaultFont.weight;
+    Chart.defaults.color = '#4A2E2C';
+    Chart.defaults.plugins.tooltip.backgroundColor = '#4A2E2C';
+    Chart.defaults.plugins.tooltip.titleFont = { size: 16, weight: 'bold' };
+    Chart.defaults.plugins.tooltip.bodyFont = { size: 14 };
+    Chart.defaults.plugins.tooltip.padding = 10;
+    Chart.defaults.plugins.tooltip.cornerRadius = 8;
+
+    const growthCtx = document.getElementById('growthChart').getContext('2d');
+    new Chart(growthCtx, {
+        type: 'line',
+        data: {
+            labels: ['Start', 'Year 2', 'Year 4', 'Year 6', 'Year 8', 'Year 10'],
+            datasets: [
+                {
+                    label: 'Patient Shop (Investing) 🌱',
+                    data: [10000, 15000, 22500, 33000, 50000, 75000],
+                    borderColor: '#2f855a',
+                    backgroundColor: 'rgba(47, 133, 90, 0.1)',
+                    fill: true,
+                    tension: 0.4,
+                    borderWidth: 4,
+                },
+                {
+                    label: 'Hasty Shop (Trading) 💨',
+                    data: [10000, 9000, 11000, 10500, 12000, 11500],
+                    borderColor: '#e53e3e',
+                    backgroundColor: 'rgba(229, 62, 62, 0.1)',
+                    fill: true,
+                    tension: 0.4,
+                    borderWidth: 2,
+                },
+                {
+                    label: 'Gullak (Savings) �',
+                    data: [10000, 10400, 10800, 11200, 11600, 12000],
+                    borderColor: '#718096',
+                    backgroundColor: 'rgba(113, 128, 150, 0.1)',
+                    fill: false,
+                    tension: 0.4,
+                    borderWidth: 3,
+                    borderDash: [5, 5]
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: { beginAtZero: true, ticks: { callback: value => '₹' + value, font: {size: 14} } },
+                x: { grid: { display: false }, ticks: {font: {size: 14}} }
+            },
+            plugins: { legend: { position: 'bottom', labels: { font: { size: 16 } } } }
+        }
+    });
+
+    const feeCtx = document.getElementById('feeChart').getContext('2d');
+    const feeSlider = document.getElementById('feeSlider');
+    const feeBug = document.getElementById('feeBug');
+    let feeChart;
+
+    function updateFeeChart(fee) {
+        const totalMithai = 100;
+        const eatenMithai = Math.min(100, fee * 12);
+        const yourMithai = totalMithai - eatenMithai;
+
+        if (feeChart) {
+            feeChart.data.datasets[0].data = [yourMithai, eatenMithai];
+            feeChart.update();
+        } else {
+            feeChart = new Chart(feeCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Your Profit (आपकी मिठाई) 🍪', 'Eaten by Bug (कमजोरी) 🐞'],
+                    datasets: [{
+                        data: [yourMithai, eatenMithai],
+                        backgroundColor: ['#48bb78', '#e53e3e'],
+                        borderColor: '#ffffff',
+                        borderWidth: 4,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '60%',
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                             callbacks: {
+                                label: function(context) {
+                                    return ` ${context.label}: ${context.raw}%`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        const scale = 1 + (fee - 0.5) / 2.5;
+        feeBug.style.transform = `scale(${scale})`;
+    }
+    
+    feeSlider.addEventListener('input', (event) => {
+        const fee = parseFloat(event.target.value);
+        updateFeeChart(fee);
+    });
+
+    updateFeeChart(parseFloat(feeSlider.value));
+
+    // Compounding Calculator Logic
+    const monthlyInvestmentSlider = document.getElementById('monthlyInvestment');
+    const investmentPeriodSlider = document.getElementById('investmentPeriod');
+    const monthlyInvestmentValue = document.getElementById('monthlyInvestmentValue');
+    const investmentPeriodValue = document.getElementById('investmentPeriodValue');
+    const resultYears = document.getElementById('resultYears');
+    const finalAmount = document.getElementById('finalAmount');
+    const calculatorButtons = document.querySelectorAll('.calculator-btn');
+    const calculatorCtx = document.getElementById('calculatorChart').getContext('2d');
+    let calculatorChart;
+    let expectedRate = 15;
+
+    function formatCurrency(num) {
+        return new Intl.NumberFormat('en-IN', {
+            style: 'currency',
+            currency: 'INR',
+            maximumFractionDigits: 0
+        }).format(num);
+    }
+
+    function calculateCompounding() {
+        const P = parseFloat(monthlyInvestmentSlider.value);
+        const n = parseFloat(investmentPeriodSlider.value) * 12;
+        const r = expectedRate / 100;
+        const i = r / 12;
+
+        const M = P * ( (Math.pow(1 + i, n) - 1) / i ) * (1 + i);
+        
+        const totalInvested = P * n;
+        const profitEarned = M - totalInvested;
+
+        finalAmount.textContent = formatCurrency(M);
+        resultYears.textContent = investmentPeriodSlider.value;
+        monthlyInvestmentValue.textContent = formatCurrency(P);
+        investmentPeriodValue.textContent = `${investmentPeriodSlider.value} Years`;
+        
+        if (calculatorChart) {
+            calculatorChart.data.datasets[0].data = [totalInvested, profitEarned];
+            calculatorChart.update();
+        } else {
+            calculatorChart = new Chart(calculatorCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Your Investment', 'Your Profit (Munafa)'],
+                    datasets: [{
+                        data: [totalInvested, profitEarned],
+                        backgroundColor: ['#718096', '#2f855a'],
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                    },
+                    scales: {
+                        x: {
+                            ticks: {
+                                callback: function(value) {
+                                    return '₹' + (value / 100000).toFixed(1) + 'L';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    }
+
+    monthlyInvestmentSlider.addEventListener('input', calculateCompounding);
+    investmentPeriodSlider.addEventListener('input', calculateCompounding);
+    
+    calculatorButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            calculatorButtons.forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+            expectedRate = parseFloat(button.dataset.rate);
+            calculateCompounding();
+        });
+    });
+
+    calculateCompounding();
+});
+</script>
+</body>
+</html>
